@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://gyaanpravaha.com' },
 }
 
+const BG = '#8B1535'
+const BG_DARK = '#6B0F28'
+
 const SERVICES = [
   { icon: '⚖️', practice: 'Practice B', title: 'RBI Regulatory Compliance', desc: 'Master Directions mapping, inspection readiness, KYC/AML, Digital Lending Guidelines, NPA/IRACP alignment.', href: '/services/rbi-compliance' },
   { icon: '⚙️', practice: 'Practice A', title: 'LOS / LMS Technology', desc: 'Lending system architecture, cloud migration, ML scorecards, eKYC, Video KYC, CKYC integration.', href: '/services/los-lms' },
@@ -25,6 +28,18 @@ const STATS = [
   { value: '26+', label: 'Institutions on ComplianceOS' },
 ]
 
+const PRODUCTS = [
+  { href: '/complianceos', label: 'ComplianceOS', category: 'Compliance Management', desc: '731+ mapped RBI obligations, regulatory calendar, circular tracking, audit-ready reporting.' },
+  { href: '/riskpulse', label: 'RiskPulse', category: 'Risk Intelligence', desc: 'KPI / KRI / KCI dashboards with breach alerts, heatmaps, and regulatory risk scoring.', badge: 'NEW' },
+  { href: '/audit', label: 'Audit & Observations', category: 'Internal Audit', desc: 'Manage internal audit findings, track observations to closure, generate audit-ready reports.' },
+  { href: '/regulatory-reports', label: 'Regulatory Reports', category: 'Submissions', desc: 'Automate RBI and NABARD report submissions — reduce manual effort, eliminate errors.' },
+  { href: '/outsourcing', label: 'Outsourcing Management', category: 'Vendor Compliance', desc: 'End-to-end outsourcing register, vendor risk scoring, RBI outsourcing norms compliance.' },
+  { href: '/icaap', label: 'ICAAP', category: 'Capital Adequacy', desc: 'Internal Capital Adequacy Assessment Process — stress testing, risk aggregation, Pillar II reporting.' },
+  { href: '/learning', label: 'Learning & Certification', category: 'Compliance Learning', desc: 'Online compliance courses — RBI, DPDPA, Digital Lending, KYC/AML, CIC. Certificates included.' },
+  { href: '/cic-advisory', label: 'CIC Advisory', category: 'Credit Bureau', desc: '21 RBI CIC circulars, TUDF/Metro 2 bureau files, dispute resolution module for credit bureaus.' },
+  { href: '/drip', label: 'DRIP', category: 'Data Risk Intelligence', desc: 'DPDPA compliance scanning — detects Aadhaar, PAN, bank accounts across every branch machine. On-premise, VAPT-clean.', badge: 'PREMIUM' },
+]
+
 const BLOG_POSTS = [
   { badge: 'RBI', title: 'Digital Lending Guidelines Two Years On — Where Most NBFCs Are Still Non-Compliant', href: '/insights/digital-lending-guidelines-nbfc-compliance' },
   { badge: 'DPDPA', title: 'DPDPA 2023 — What Every NBFC Needs to Do Before the Rules Are Notified', href: '/insights/dpdpa-2023-nbfc-compliance-guide' },
@@ -34,68 +49,70 @@ const BLOG_POSTS = [
 export default function HomePage() {
   return (
     <>
-      <section style={{ background: 'var(--navy)', padding: 'clamp(4rem, 8vw, 7rem) 2rem', position: 'relative', overflow: 'hidden', minHeight: '520px' }}>
+      {/* Hero */}
+      <section style={{ background: BG, padding: 'clamp(4rem, 8vw, 7rem) 2rem', position: 'relative', overflow: 'hidden', minHeight: '520px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <div style={{ maxWidth: '520px', width: '100%' }}>
-            <div style={{ fontSize: '0.7rem', color: 'rgba(201,168,76,0.7)', letterSpacing: '0.2em', textTransform: 'uppercase' as const, marginBottom: '1.5rem', fontFamily: 'monospace' }}>
+          <div style={{ maxWidth: '560px', width: '100%' }}>
+            <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.6)', letterSpacing: '0.2em', textTransform: 'uppercase' as const, marginBottom: '1.5rem', fontFamily: 'monospace' }}>
               Independent BFSI Advisor · Mumbai, India
             </div>
             <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', color: '#fff', fontWeight: 700, lineHeight: 1.1, marginBottom: '1.5rem' }}>
               RBI Compliance &amp; BFSI Advisory<br />
-              <span style={{ color: 'var(--gold)' }}>That Comes From Within.</span>
+              <span style={{ color: '#F0D9E0' }}>That Comes From Within.</span>
             </h1>
-            <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.8, marginBottom: '2rem' }}>
-              Practitioner-grade advisory for Banks, NBFCs, and Small Finance Banks — across 6 practice areas and 2 SaaS products.
+            <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.8, marginBottom: '2rem' }}>
+              Practitioner-grade advisory for Banks, NBFCs, and Small Finance Banks — across 6 practice areas and 9 integrated products.
             </p>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' as const, marginBottom: '2.5rem' }}>
-              <Link href="/contact" className="btn-primary">Book a 30-Min Discovery Call</Link>
-              <Link href="/about" className="btn-outline">View Profile</Link>
+              <Link href="/contact" style={{ display: 'inline-block', background: '#fff', color: BG, padding: '0.8rem 2rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none' }}>Book a Demo</Link>
+              <Link href="/about" style={{ display: 'inline-block', background: 'transparent', color: '#fff', padding: '0.8rem 2rem', borderRadius: '4px', fontWeight: 600, fontSize: '0.9rem', textDecoration: 'none', border: '1px solid rgba(255,255,255,0.4)' }}>View Profile</Link>
             </div>
             <div style={{ display: 'flex', gap: '2rem' }}>
               {[{ val: '25+', lbl: 'Years BFSI' }, { val: '₹3L+Cr', lbl: 'Lending Book' }, { val: '200+', lbl: 'Securitisations' }].map(s => (
                 <div key={s.lbl}>
-                  <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.5rem', fontWeight: 700, color: 'var(--gold)' }}>{s.val}</div>
-                  <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.08em', marginTop: '2px' }}>{s.lbl}</div>
+                  <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.5rem', fontWeight: 700, color: '#F0D9E0' }}>{s.val}</div>
+                  <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.08em', marginTop: '2px' }}>{s.lbl}</div>
                 </div>
               ))}
             </div>
           </div>
         </div>
         <HeroAnimation />
-        {/* Mobile hero visual fallback — visible only when canvas is hidden */}
         <div style={{
           position: 'absolute', right: 0, top: 0, width: '100%', height: '100%',
-          background: 'radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at 80% 50%, rgba(240,217,224,0.08) 0%, transparent 70%)',
           pointerEvents: 'none', zIndex: 0,
         }} />
       </section>
 
-      <section style={{ background: 'var(--navy-mid)', borderBottom: '1px solid var(--border-dark)', padding: '2rem' }}>
+      {/* Stats strip */}
+      <section style={{ background: BG_DARK, borderBottom: '1px solid rgba(255,255,255,0.1)', padding: '2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '2rem', textAlign: 'center' as const }}>
           {STATS.map(s => (
             <div key={s.label}>
-              <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', fontWeight: 700, color: 'var(--gold)' }}>{s.value}</div>
-              <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', marginTop: '0.25rem' }}>{s.label}</div>
+              <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', fontWeight: 700, color: '#F0D9E0' }}>{s.value}</div>
+              <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)', marginTop: '0.25rem' }}>{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <section style={{ padding: 'clamp(3rem, 6vw, 6rem) 2rem', background: 'var(--cream)' }}>
+      {/* Advisory practices */}
+      <section style={{ padding: 'clamp(3rem, 6vw, 6rem) 2rem', background: '#FDF4F7' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--gold)', marginBottom: '0.75rem' }}>Advisory Practice Areas</div>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: 'var(--navy)', marginBottom: '1rem' }}>Six Integrated Practices</h2>
-          <p style={{ color: 'var(--text-muted)', maxWidth: '600px', marginBottom: '3rem', fontSize: '1rem', lineHeight: 1.7 }}>
+          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: BG, marginBottom: '0.75rem' }}>Advisory Practice Areas</div>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: '#1A0A0E', marginBottom: '1rem' }}>Six Integrated Practices</h2>
+          <p style={{ color: '#6B3045', maxWidth: '600px', marginBottom: '3rem', fontSize: '1rem', lineHeight: 1.7 }}>
             Each draws on direct, institutional experience — not desk research.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
             {SERVICES.map(svc => (
               <Link key={svc.href} href={svc.href} style={{ textDecoration: 'none', display: 'block' }}>
-                <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '8px', padding: '2rem', height: '100%' }}>
+                <div style={{ background: '#fff', border: '1px solid #E8C5D0', borderRadius: '8px', padding: '2rem', height: '100%', transition: 'border-color 0.2s' }}>
                   <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>{svc.icon}</div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.15em', textTransform: 'uppercase' as const, marginBottom: '0.5rem' }}>{svc.practice}</div>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.35rem', color: 'var(--navy)', marginBottom: '0.75rem', fontWeight: 600 }}>{svc.title}</h3>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>{svc.desc}</p>
+                  <div style={{ fontSize: '0.6rem', color: BG, letterSpacing: '0.15em', textTransform: 'uppercase' as const, marginBottom: '0.5rem' }}>{svc.practice}</div>
+                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.35rem', color: '#1A0A0E', marginBottom: '0.75rem', fontWeight: 600 }}>{svc.title}</h3>
+                  <p style={{ fontSize: '0.88rem', color: '#6B3045', lineHeight: 1.7 }}>{svc.desc}</p>
                 </div>
               </Link>
             ))}
@@ -103,48 +120,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 2rem', background: 'rgba(201,168,76,0.05)', borderTop: '1px solid rgba(201,168,76,0.15)' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' as const }}>
-          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--gold)', marginBottom: '0.75rem' }}>Products</div>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>Built for India's Financial Institutions</h2>
-          <p style={{ color: 'var(--text-muted)', maxWidth: '580px', margin: '0 auto 2.5rem', fontSize: '1rem', lineHeight: 1.7 }}>
-            Three SaaS products built from practitioner experience — for compliance management, compliance learning, and data risk intelligence.
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}>
-            <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '2rem', textAlign: 'left' as const }}>
-              <div style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.15em', textTransform: 'uppercase' as const, marginBottom: '0.5rem' }}>Compliance Management</div>
-              <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.5rem', color: 'var(--navy)', marginBottom: '0.75rem', fontWeight: 700 }}>ComplianceOS</h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>731+ mapped RBI obligations, regulatory calendar, circular tracking, audit-ready reporting.</p>
-              <Link href="/complianceos" style={{ display: 'inline-block', background: 'var(--gold)', color: 'var(--navy)', padding: '0.6rem 1.25rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.85rem', textDecoration: 'none' }}>Learn More</Link>
-            </div>
-            <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '2rem', textAlign: 'left' as const }}>
-              <div style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.15em', textTransform: 'uppercase' as const, marginBottom: '0.5rem' }}>Compliance Learning</div>
-              <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.5rem', color: 'var(--navy)', marginBottom: '0.75rem', fontWeight: 700 }}>Learning</h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>Online compliance courses — RBI, DPDPA, Digital Lending, KYC/AML, CIC. Certificates included.</p>
-              <Link href="/learning" style={{ display: 'inline-block', background: 'var(--gold)', color: 'var(--navy)', padding: '0.6rem 1.25rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.85rem', textDecoration: 'none' }}>Learn More</Link>
-            </div>
-            <div style={{ background: 'var(--navy)', border: '2px solid var(--gold)', borderRadius: '10px', padding: '2rem', textAlign: 'left' as const, position: 'relative' as const }}>
-              <div style={{ position: 'absolute' as const, top: '-12px', left: '1.5rem', background: 'var(--gold)', color: 'var(--navy)', fontSize: '0.55rem', fontWeight: 800, padding: '3px 12px', borderRadius: '20px', letterSpacing: '0.15em' }}>PREMIUM · NEW</div>
-              <div style={{ fontSize: '0.6rem', color: 'rgba(201,168,76,0.7)', letterSpacing: '0.15em', textTransform: 'uppercase' as const, marginBottom: '0.5rem' }}>Data Risk Intelligence</div>
-              <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.5rem', color: '#c9a84c', marginBottom: '0.75rem', fontWeight: 700 }}>DRIP</h3>
-              <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.88rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>DPDPA compliance scanning — detects Aadhaar, PAN, bank accounts across every branch machine. On-premise, VAPT-clean.</p>
-              <Link href="/drip" style={{ display: 'inline-block', background: 'var(--gold)', color: 'var(--navy)', padding: '0.6rem 1.25rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.85rem', textDecoration: 'none' }}>Learn More</Link>
-            </div>
+      {/* Products — all 9 */}
+      <section style={{ padding: 'clamp(3rem, 6vw, 6rem) 2rem', background: '#fff', borderTop: '1px solid #E8C5D0' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center' as const, marginBottom: '3rem' }}>
+            <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: BG, marginBottom: '0.75rem' }}>Products</div>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: '#1A0A0E', marginBottom: '0.75rem' }}>Nine Products. One Platform.</h2>
+            <p style={{ color: '#6B3045', maxWidth: '580px', margin: '0 auto', fontSize: '1rem', lineHeight: 1.7 }}>
+              Built from practitioner experience — every module reflects what a compliance head actually needs on the floor.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
+            {PRODUCTS.map(prod => (
+              <Link key={prod.href} href={prod.href} style={{ textDecoration: 'none', display: 'block' }}>
+                <div style={{ background: '#FDF4F7', border: '1px solid #E8C5D0', borderRadius: '8px', padding: '1.75rem', height: '100%', position: 'relative' as const }}>
+                  {prod.badge && (
+                    <span style={{ position: 'absolute' as const, top: '1rem', right: '1rem', fontSize: '0.6rem', background: prod.badge === 'NEW' ? BG : '#F0D9E0', color: prod.badge === 'NEW' ? '#fff' : BG, padding: '2px 8px', borderRadius: '20px', fontWeight: 800, letterSpacing: '0.1em' }}>
+                      {prod.badge}
+                    </span>
+                  )}
+                  <div style={{ fontSize: '0.6rem', color: BG, letterSpacing: '0.15em', textTransform: 'uppercase' as const, marginBottom: '0.5rem' }}>{prod.category}</div>
+                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.4rem', color: '#1A0A0E', marginBottom: '0.6rem', fontWeight: 700 }}>{prod.label}</h3>
+                  <p style={{ fontSize: '0.85rem', color: '#6B3045', lineHeight: 1.7 }}>{prod.desc}</p>
+                  <div style={{ marginTop: '1rem', fontSize: '0.8rem', color: BG, fontWeight: 600 }}>Learn more →</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div style={{ textAlign: 'center' as const, marginTop: '2.5rem' }}>
+            <Link href="/contact" style={{ display: 'inline-block', background: BG, color: '#fff', padding: '0.85rem 2.25rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>
+              Book a Demo
+            </Link>
           </div>
         </div>
       </section>
 
-      <section style={{ padding: 'clamp(3rem, 6vw, 6rem) 2rem', background: 'var(--cream)' }}>
+      {/* Insights */}
+      <section style={{ padding: 'clamp(3rem, 6vw, 6rem) 2rem', background: '#FDF4F7' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--gold)', marginBottom: '0.75rem' }}>Insights</div>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: 'var(--navy)', marginBottom: '2rem' }}>From the Practice</h2>
+          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: BG, marginBottom: '0.75rem' }}>Insights</div>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: '#1A0A0E', marginBottom: '2rem' }}>From the Practice</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
             {BLOG_POSTS.map(post => (
               <Link key={post.href} href={post.href} style={{ textDecoration: 'none' }}>
-                <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '8px', padding: '2rem' }}>
-                  <span style={{ display: 'inline-block', background: 'rgba(201,168,76,0.1)', color: 'var(--gold)', fontSize: '0.6rem', letterSpacing: '0.12em', padding: '0.2rem 0.6rem', borderRadius: '2px', marginBottom: '0.75rem' }}>{post.badge}</span>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.1rem', color: 'var(--navy)', lineHeight: 1.4, fontWeight: 600 }}>{post.title}</h3>
-                  <div style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--gold)', fontWeight: 600 }}>Read →</div>
+                <div style={{ background: '#fff', border: '1px solid #E8C5D0', borderRadius: '8px', padding: '2rem' }}>
+                  <span style={{ display: 'inline-block', background: '#F0D9E0', color: BG, fontSize: '0.6rem', letterSpacing: '0.12em', padding: '0.2rem 0.6rem', borderRadius: '2px', marginBottom: '0.75rem' }}>{post.badge}</span>
+                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.1rem', color: '#1A0A0E', lineHeight: 1.4, fontWeight: 600 }}>{post.title}</h3>
+                  <div style={{ marginTop: '1rem', fontSize: '0.8rem', color: BG, fontWeight: 600 }}>Read →</div>
                 </div>
               </Link>
             ))}
@@ -152,13 +174,12 @@ export default function HomePage() {
         </div>
       </section>
 
-
-      {/* Newsletter subscription */}
-      <section style={{ padding: 'clamp(3rem, 5vw, 4rem) 2rem', background: 'rgba(201,168,76,0.05)', borderTop: '1px solid rgba(201,168,76,0.15)', borderBottom: '1px solid rgba(201,168,76,0.15)' }}>
-        <div style={{ maxWidth: '640px', margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--gold)', marginBottom: '0.75rem', fontFamily: 'monospace' }}>Regulatory Intelligence</div>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>Stay Ahead of RBI Circulars</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
+      {/* Newsletter */}
+      <section style={{ padding: 'clamp(3rem, 5vw, 4rem) 2rem', background: '#fff', borderTop: '1px solid #E8C5D0', borderBottom: '1px solid #E8C5D0' }}>
+        <div style={{ maxWidth: '640px', margin: '0 auto', textAlign: 'center' as const }}>
+          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: BG, marginBottom: '0.75rem', fontFamily: 'monospace' }}>Regulatory Intelligence</div>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: '#1A0A0E', marginBottom: '0.75rem' }}>Stay Ahead of RBI Circulars</h2>
+          <p style={{ color: '#6B3045', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
             New regulatory analysis delivered to your inbox — whenever a material RBI circular or amendment is published. No noise. No marketing. Just the compliance intelligence your institution needs.
           </p>
           <form
@@ -166,7 +187,6 @@ export default function HomePage() {
             method="POST"
             style={{ display: 'flex', gap: '0.75rem', maxWidth: '460px', margin: '0 auto', flexWrap: 'wrap' as const }}
           >
-            {/* Honeypot field — bots fill this, humans don't — Formspree ignores it */}
             <input type="text" name="_gotcha" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
             <input
               type="email"
@@ -175,16 +195,16 @@ export default function HomePage() {
               required
               style={{
                 flex: 1, minWidth: '200px', padding: '0.75rem 1rem',
-                border: '1px solid var(--border)', borderRadius: '4px',
+                border: '1px solid #E8C5D0', borderRadius: '4px',
                 fontFamily: 'inherit', fontSize: '0.9rem',
-                background: '#fff', color: 'var(--navy)', outline: 'none',
+                background: '#FDF4F7', color: '#1A0A0E', outline: 'none',
               }}
             />
-            <button type="submit" className="btn-primary" style={{ whiteSpace: 'nowrap' as const }}>
+            <button type="submit" style={{ background: BG, color: '#fff', padding: '0.75rem 1.5rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.9rem', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' as const }}>
               Subscribe →
             </button>
           </form>
-          <p style={{ fontSize: '0.75rem', color: 'var(--text-light)', marginTop: '0.75rem' }}>
+          <p style={{ fontSize: '0.75rem', color: '#9B6075', marginTop: '0.75rem' }}>
             No spam. Unsubscribe anytime. Sent only when material regulatory changes occur.
           </p>
         </div>
@@ -192,13 +212,14 @@ export default function HomePage() {
 
       <TestimonialsSection />
 
-      <section style={{ background: 'var(--navy)', padding: 'clamp(4rem, 8vw, 6rem) 2rem', textAlign: 'center' as const }}>
+      {/* CTA */}
+      <section style={{ background: BG, padding: 'clamp(4rem, 8vw, 6rem) 2rem', textAlign: 'center' as const }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: '#fff', marginBottom: '1rem' }}>Start with a Conversation.</h2>
-          <p style={{ color: 'rgba(255,255,255,0.55)', maxWidth: '500px', margin: '0 auto 2.5rem', fontSize: '1rem', lineHeight: 1.7 }}>
-            A 30-minute discovery call is all it takes to identify which practice areas are most relevant to your institution.
+          <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '500px', margin: '0 auto 2.5rem', fontSize: '1rem', lineHeight: 1.7 }}>
+            A 30-minute discovery call is all it takes to identify which practice areas and products are most relevant to your institution.
           </p>
-          <Link href="/contact" className="btn-primary" style={{ fontSize: '1rem', padding: '1rem 2.5rem' }}>
+          <Link href="/contact" style={{ display: 'inline-block', background: '#fff', color: BG, padding: '1rem 2.5rem', borderRadius: '4px', fontWeight: 700, fontSize: '1rem', textDecoration: 'none' }}>
             Book a Free 30-Min Discovery Call
           </Link>
         </div>

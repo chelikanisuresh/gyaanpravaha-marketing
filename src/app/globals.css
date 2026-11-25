@@ -1,26 +1,33 @@
 :root {
-  --navy: #0d1b2e;
-  --navy-mid: #132338;
-  --navy-light: #1a3050;
-  --gold: #c9a84c;
-  --gold-light: #e2c27d;
-  --gold-pale: #f5e9cc;
-  --cream: #faf7f2;
+  --navy: #8B1535;
+  --navy-mid: #a01a3d;
+  --navy-light: #b82248;
+  --gold: #8B1535;
+  --gold-light: #a01a3d;
+  --gold-pale: #F0D9E0;
+  --cream: #FDF4F7;
   --white: #ffffff;
-  --text-dark: #0d1b2e;
-  --text-muted: #5a6a7a;
-  --text-light: #8a9ab0;
-  --border: #e4ddd0;
-  --border-dark: #2a3f58;
+  --text-dark: #1A0A0E;
+  --text-muted: #6B3045;
+  --text-light: #9B6075;
+  --border: #E8C5D0;
+  --border-dark: #6B1529;
+  /* Burgundy/blush palette */
+  --burgundy: #8B1535;
+  --burgundy-dark: #6B0F28;
+  --burgundy-mid: #a01a3d;
+  --blush: #FDF4F7;
+  --blush-mid: #F0D9E0;
+  --blush-dark: #E8C5D0;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; background: #0b1d3a; }
+html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; background: var(--blush); }
 body {
   margin: 0;
   padding: 0;
   font-family: var(--font-dm-sans), 'DM Sans', sans-serif;
-  background: var(--cream);
+  background: var(--blush);
   color: var(--text-dark);
   line-height: 1.7;
   overflow-x: hidden;
@@ -37,7 +44,7 @@ a { color: inherit; }
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--burgundy);
   margin-bottom: 0.75rem;
 }
 
@@ -49,8 +56,8 @@ a { color: inherit; }
 
 .btn-primary {
   display: inline-block;
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--burgundy);
+  color: #fff;
   padding: 0.8rem 2rem;
   border-radius: 4px;
   font-weight: 700;
@@ -61,23 +68,23 @@ a { color: inherit; }
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
 }
-.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-primary:hover { background: var(--burgundy-dark); transform: translateY(-1px); }
 
 .btn-outline {
   display: inline-block;
   background: transparent;
-  color: var(--white);
+  color: var(--burgundy);
   padding: 0.8rem 2rem;
   border-radius: 4px;
   font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: 0.05em;
   text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.35);
+  border: 1px solid var(--burgundy);
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
-.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-outline:hover { background: var(--burgundy); color: #fff; }
 
 /* Form styles */
 .form-group { margin-bottom: 1.25rem; }
@@ -97,9 +104,9 @@ a { color: inherit; }
 }
 .form-group input:focus,
 .form-group select:focus,
-.form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea:focus { border-color: var(--burgundy); }
 .form-group textarea { min-height: 100px; resize: vertical; }
-.req { color: var(--gold); }
+.req { color: var(--burgundy); }
 
 @media (max-width: 900px) {
   .hide-mobile { display: none !important; }
@@ -111,11 +118,11 @@ a { color: inherit; }
     width: 100% !important;
     left: 0 !important;
     right: 0 !important;
-    opacity: 0.5 !important;
+    opacity: 0.3 !important;
   }
 }
 
-/* Mobile responsive fixes — Sprint 1 */
+/* Mobile responsive fixes */
 @media (max-width: 900px) {
 
 @media (max-width: 768px) {
@@ -132,18 +139,16 @@ a { color: inherit; }
 
 /* Accessibility — focus-visible styles */
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--burgundy);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--burgundy);
   outline-offset: 3px;
 }
-
-
 
 /* ── MOBILE FIXES ── */
 
@@ -190,6 +195,6 @@ html, body {
     width: 100% !important;
     left: 0 !important;
     right: auto !important;
-    opacity: 0.4 !important;
+    opacity: 0.25 !important;
   }
 }
