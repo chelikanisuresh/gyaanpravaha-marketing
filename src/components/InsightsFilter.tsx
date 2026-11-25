@@ -15,7 +15,7 @@ const BADGE_COLORS: Record<string, string> = {
   SBR: '#1d9e75',
   DPDPA: '#7c3aed',
   RBI: '#2563eb',
-  CIC: '#c9a84c',
+  CIC: '#8B1535',
   KYC: '#0891b2',
   DQI: '#d97706',
   ARC: '#dc2626',
@@ -45,9 +45,9 @@ export default function InsightsFilter({ articles }: { articles: Article[] }) {
             style={{
               padding: '0.4rem 1rem',
               borderRadius: '20px',
-              border: active === f ? '1px solid var(--gold)' : '1px solid var(--border)',
-              background: active === f ? 'var(--gold)' : 'transparent',
-              color: active === f ? 'var(--navy)' : 'var(--text-muted)',
+              border: active === f ? '1px solid #8B1535' : '1px solid var(--border)',
+              background: active === f ? '#8B1535' : 'transparent',
+              color: active === f ? '#fff' : 'var(--text-muted)',
               fontFamily: 'monospace',
               fontSize: '0.7rem',
               letterSpacing: '0.08em',
@@ -83,7 +83,7 @@ export default function InsightsFilter({ articles }: { articles: Article[] }) {
               }}
               onMouseEnter={e => {
                 const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--gold)'
+                el.style.borderColor = '#8B1535'
                 el.style.transform = 'translateY(-2px)'
                 el.style.boxShadow = '0 4px 20px rgba(0,0,0,0.06)'
               }}
@@ -114,7 +114,7 @@ export default function InsightsFilter({ articles }: { articles: Article[] }) {
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1.25rem' }}>
                   {article.excerpt}
                 </p>
-                <span style={{ fontSize: '0.82rem', color: 'var(--gold)', fontWeight: 600, letterSpacing: '0.03em' }}>
+                <span style={{ fontSize: '0.82rem', color: '#8B1535', fontWeight: 600, letterSpacing: '0.03em' }}>
                   Read article →
                 </span>
               </article>
