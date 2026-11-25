@@ -31,15 +31,15 @@ const ARTICLES = [
 export default function InsightsPage() {
   return (
     <>
-      <section style={{ background: '#0d1b2e', padding: 'clamp(4rem, 8vw, 6rem) 2rem' }}>
+      <section style={{ background: '#8B1535', padding: 'clamp(4rem, 8vw, 6rem) 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: '#c9a84c', marginBottom: '0.75rem' }}>Insights</div>
+          <div style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.6)', marginBottom: '0.75rem' }}>Insights</div>
           <h1 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: '#fff', marginBottom: '0.75rem' }}>From the Practice</h1>
-          <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1.1rem', maxWidth: '560px', lineHeight: 1.8 }}>Practitioner analysis on RBI compliance, DPDPA, Digital Lending, CIC obligations, and BFSI regulatory developments.</p>
+          <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '1.1rem', maxWidth: '560px', lineHeight: 1.8 }}>Practitioner analysis on RBI compliance, DPDPA, Digital Lending, CIC obligations, and BFSI regulatory developments.</p>
         </div>
       </section>
 
-      <section style={{ padding: 'clamp(3rem, 6vw, 6rem) 2rem', background: '#faf7f2' }}>
+      <section style={{ padding: 'clamp(3rem, 6vw, 6rem) 2rem', background: '#FDF4F7' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <InsightsFilter articles={ARTICLES} />
         </div>
