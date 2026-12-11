@@ -105,6 +105,10 @@ export default function ContactForm() {
         {status === 'sending' ? 'Sending...' : 'Request Discovery Call →'}
       </button>
       <p style={{ textAlign: 'center', fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', marginTop: '0.75rem' }}>We respond within 1 business day to confirm the call.</p>
+      <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', marginTop: '0.5rem', lineHeight: 1.6 }}>
+        By submitting, you consent to us using these details only to respond to your enquiry and schedule the call, as described in our{' '}
+        <a href="/privacy#data" style={{ color: '#fff', textDecoration: 'underline' }}>Privacy Policy</a>. You can withdraw consent any time via our Grievance Officer.
+      </p>
     </form>
   )
 }

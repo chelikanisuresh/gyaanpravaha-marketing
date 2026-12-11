@@ -207,6 +207,10 @@ export default function HomePage() {
           <p style={{ fontSize: '0.75rem', color: '#9B6075', marginTop: '0.75rem' }}>
             No spam. Unsubscribe anytime. Sent only when material regulatory changes occur.
           </p>
+          <p style={{ fontSize: '0.72rem', color: '#9B6075', marginTop: '0.35rem', lineHeight: 1.6 }}>
+            By subscribing, you consent to us using your email only to send these updates, via Formspree as our processor.
+            Details and how to withdraw: <Link href="/privacy#data" style={{ color: BG, textDecoration: 'underline' }}>Privacy Policy</Link>.
+          </p>
         </div>
       </section>
 

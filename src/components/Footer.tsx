@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import CookieSettingsButton from '@/components/CookieSettingsButton'
 
 const BG = '#8B1535'
 
@@ -88,12 +89,14 @@ export default function Footer() {
 
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.15)', paddingTop: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.35)' }}>© {new Date().getFullYear()} Gyaan Pravaha — A brand of Thornley Advisory Services Private Limited. CIN: U70200MH2026PTC468366. All rights reserved.</p>
-          <div style={{ display: 'flex', gap: '1.5rem' }}>
+          <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
             {['/privacy', '/terms'].map(href => (
-              <Link key={href} href={href} style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>
+              <Link key={href} href={href} style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>
                 {href === '/privacy' ? 'Privacy Policy' : 'Terms'}
               </Link>
             ))}
+            <Link href="/privacy#grievance" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>Grievance Officer</Link>
+            <CookieSettingsButton style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)' }} />
           </div>
         </div>
       </div>

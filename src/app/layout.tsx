@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { Cormorant_Garamond, DM_Sans, DM_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -26,6 +25,7 @@ const dmMono = DM_Mono({
 })
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import ConsentBanner from '@/components/ConsentBanner'
 
 
 const BASE_URL = 'https://gyaanpravaha.com'
@@ -263,13 +263,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         })}} />
       </head>
       <body>
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-J14YW1SK3D" strategy="afterInteractive" />
-        <Script id="ga-init" strategy="afterInteractive" dangerouslySetInnerHTML={{
-          __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J14YW1SK3D');`
-        }} />
+        {/* Google Analytics is NOT loaded here. ConsentBanner loads it only after the visitor opts in (DPDPA s.6). */}
         <Nav />
         <main id="main-content">{children}</main>
         <Footer />
+        <ConsentBanner />
       </body>
     </html>
   )
