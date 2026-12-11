@@ -148,9 +148,9 @@ export default function PrivacyPage() {
               rows={[
                 ['Google LLC (Google Analytics 4, Google Tag infrastructure)', 'Website analytics, only after you accept Analytics cookies', 'Cookie identifiers, IP-derived approximate location, device and page-view data', 'United States and other countries where Google operates'],
                 ['Resend', 'Sending the enquiry notification and acknowledgement emails', 'Name, email, institution, phone, message', 'United States'],
-                ['Supabase', 'Database that stores your enquiry and the cookie-consent log', 'Enquiry details; consent record', 'Outside India; hosting region as set on our account'],
+                ['Supabase', 'Database that stores your enquiry and the cookie-consent log', 'Enquiry details; consent record', 'Japan (Tokyo)'],
                 ['Formspree', 'Receiving newsletter sign-ups', 'Email address', 'United States'],
-                ['Website hosting and delivery provider', 'Serving the website', 'IP address and request data', 'As configured on our hosting account'],
+                ['Vercel Inc.', 'Hosting and delivering the website', 'IP address and request data', 'United States, served through a global edge network'],
               ]}
             />
             <p style={p}>We do not share your personal data with anyone else, except where the law requires us to disclose it to a court, regulator or other authority.</p>
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
           <div style={sec} id="transfers">
             <h2 style={h2}>6. Transfers outside India</h2>
             <p style={p}>
-              Some of the processors above store or process data outside India, mainly in the United States. Section 16 of the DPDP Act permits transfers to any
+              Some of the processors above store or process data outside India: mainly in the United States, and in Japan for our enquiry database. Section 16 of the DPDP Act permits transfers to any
               country the Central Government has not restricted, and no country is restricted at the date of this notice. When you accept Analytics cookies, your IP address
               and browser details are sent to Google for that purpose. If you reject them, nothing is sent to Google.
             </p>
