@@ -1,4 +1,7 @@
 :root {
+  --font-cormorant: 'Cormorant Garamond';
+  --font-dm-sans: 'DM Sans';
+  --font-dm-mono: 'DM Mono';
   --navy: #8B1535;
   --navy-mid: #a01a3d;
   --navy-light: #b82248;
